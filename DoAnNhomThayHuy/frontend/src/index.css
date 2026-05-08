@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/*
+  Design tokens — Monochrome + Gold accent
+  ----------------------------------------
+  - Bảng màu trắng/đen truyền thống, sang trọng.
+  - Điểm nhấn vàng ánh kim (gold) ở viền card, ring, gradient.
+  - OKLCH cho brand anchors + color-mix để derive shade đồng bộ.
+*/
+
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* === Brand anchors (OKLCH) === */
+    --gold: oklch(0.78 0.13 85);              /* champagne gold */
+    --gold-strong: oklch(0.68 0.15 78);       /* antique gold */
+    --gold-soft: oklch(0.92 0.06 88);
+    --ink: oklch(0.18 0.005 250);             /* near-black */
+
+    /* === Monochrome neutrals (HSL) === */
+    --background: 0 0% 100%;                  /* pure white */
+    --foreground: 0 0% 8%;                    /* near black */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
+
+    --primary: 0 0% 10%;                      /* black primary */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 42%;
+
+    --accent: 42 55% 52%;                     /* gold accent (HSL mirror) */
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 42 55% 52%;                       /* gold focus ring */
+
+    --radius: 0.5rem;
+
+    /* Sidebar — white with gold accents */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 18%;
+    --sidebar-primary: 42 60% 48%;            /* gold */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 42 50% 95%;             /* pale gold tint hover */
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 42 60% 52%;
+    --sidebar-muted: 0 0% 50%;
+
+    --success: 142 55% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 8%;
+    --info: 0 0% 25%;
+    --info-foreground: 0 0% 100%;
+
+    --chart-1: 42 55% 52%;                    /* gold */
+    --chart-2: 0 0% 20%;                      /* black */
+    --chart-3: 0 0% 60%;                      /* mid gray */
+    --chart-4: 42 35% 70%;                    /* pale gold */
+    --chart-5: 0 0% 85%;                      /* light gray */
+
+    /* === Mixed surfaces (color-mix in oklch) === */
+    --surface-raised: color-mix(in oklch, var(--gold) 3%, white);
+    --surface-sunken: color-mix(in oklch, var(--ink) 5%, white);
+    --hover-overlay: color-mix(in oklch, var(--ink) 6%, transparent);
+    --ring-glow: color-mix(in oklch, var(--gold) 40%, transparent);
+
+    /* Metallic gold gradient for borders */
+    --gold-metallic: linear-gradient(135deg,
+      oklch(0.85 0.1 88) 0%,
+      oklch(0.7 0.15 78) 35%,
+      oklch(0.92 0.07 92) 55%,
+      oklch(0.65 0.14 75) 80%,
+      oklch(0.8 0.12 85) 100%);
+    --brand-gradient: var(--gold-metallic);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --gold: oklch(0.82 0.14 85);
+    --gold-strong: oklch(0.72 0.16 78);
+    --gold-soft: oklch(0.45 0.1 82);
+    --ink: oklch(0.96 0.005 250);
+
+    --background: 0 0% 6%;                    /* deep black */
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 0% 95%;
+    --primary-foreground: 0 0% 8%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 42 60% 60%;                     /* brighter gold */
+    --accent-foreground: 0 0% 8%;
+
+    --destructive: 0 70% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 42 60% 60%;
+
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 0 0% 82%;
+    --sidebar-primary: 42 65% 62%;
+    --sidebar-primary-foreground: 0 0% 6%;
+    --sidebar-accent: 0 0% 11%;
+    --sidebar-accent-foreground: 42 60% 72%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 42 65% 62%;
+    --sidebar-muted: 0 0% 50%;
+
+    --success: 142 50% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 80% 55%;
+    --warning-foreground: 0 0% 8%;
+    --info: 0 0% 75%;
+    --info-foreground: 0 0% 8%;
+
+    --chart-1: 42 60% 60%;
+    --chart-2: 0 0% 90%;
+    --chart-3: 0 0% 50%;
+    --chart-4: 42 40% 72%;
+    --chart-5: 0 0% 25%;
+
+    --surface-raised: color-mix(in oklch, var(--gold) 5%, hsl(var(--card)));
+    --surface-sunken: color-mix(in oklch, black 30%, hsl(var(--background)));
+    --hover-overlay: color-mix(in oklch, var(--gold) 12%, transparent);
+    --ring-glow: color-mix(in oklch, var(--gold) 50%, transparent);
+
+    --gold-metallic: linear-gradient(135deg,
+      oklch(0.78 0.12 88) 0%,
+      oklch(0.62 0.16 78) 35%,
+      oklch(0.88 0.09 92) 55%,
+      oklch(0.58 0.15 75) 80%,
+      oklch(0.75 0.13 85) 100%);
+    --brand-gradient: var(--gold-metallic);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Card with metallic gold border (gradient border via mask) */
+  .stat-card {
+    @apply relative bg-card rounded-lg p-5 transition-all;
+    border: 1px solid transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      var(--gold-metallic) border-box;
+    box-shadow:
+      0 1px 2px color-mix(in oklch, var(--ink) 8%, transparent),
+      0 6px 20px color-mix(in oklch, var(--ink) 5%, transparent);
+  }
+  .stat-card:hover {
+    box-shadow:
+      0 2px 4px color-mix(in oklch, var(--gold) 25%, transparent),
+      0 12px 32px color-mix(in oklch, var(--gold) 12%, transparent);
+    transform: translateY(-1px);
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors;
+  }
+
+  .sidebar-link-active {
+    @apply bg-[hsl(var(--sidebar-accent))] text-[hsl(var(--sidebar-accent-foreground))];
+  }
+
+  .sidebar-link-inactive {
+    @apply text-[hsl(var(--sidebar-foreground))] hover:bg-[hsl(var(--sidebar-accent))] hover:text-[hsl(var(--sidebar-accent-foreground))];
+  }
+
+  /* Gold-themed utilities */
+  .bg-gold-metallic { background-image: var(--gold-metallic); }
+  .text-gold { color: hsl(var(--accent)); }
+  .border-gold { border-color: hsl(var(--accent)); }
+  .ring-gold-glow { box-shadow: 0 0 0 4px var(--ring-glow); }
+  .surface-raised { background-color: var(--surface-raised); }
+  .surface-sunken { background-color: var(--surface-sunken); }
+
+  /* Generic gold border for any card */
+  .card-gold-border {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
+      var(--gold-metallic) border-box;
+  }
+}
